@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}CMD Master{% endblock %}</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dark.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="{{ url_for('main.index') }}" class="brand">
+      <span class="brand-prompt">C:\&gt;</span>
+      <span class="brand-name">CMD<span class="brand-accent">Master</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('main.index') }}" class="nav-link {% if request.endpoint=='main.index' %}active{% endif %}">Train</a>
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('main.dashboard') }}" class="nav-link {% if request.endpoint=='main.dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('main.statistics') }}" class="nav-link {% if request.endpoint=='main.statistics' %}active{% endif %}">Statistics</a>
+      {% endif %}
+      <a href="{{ url_for('main.leaderboard') }}" class="nav-link {% if request.endpoint=='main.leaderboard' %}active{% endif %}">Leaderboard</a>
+    </nav>
+
+    <div class="nav-actions">
+      {% if current_user.is_authenticated %}
+        <div class="user-chip">
+          <span class="user-level">Lv.{{ current_user.level }}</span>
+          <a href="{{ url_for('auth.profile') }}" class="user-name">{{ current_user.username }}</a>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-sm">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Log in</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Sign up</a>
+      {% endif %}
+    </div>
+
+    <button class="burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="{{ url_for('main.index') }}">Train</a>
+  {% if current_user.is_authenticated %}
+  <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('main.statistics') }}">Statistics</a>
+  <a href="{{ url_for('auth.profile') }}">Profile</a>
+  <a href="{{ url_for('auth.logout') }}">Logout</a>
+  {% else %}
+  <a href="{{ url_for('auth.login') }}">Log in</a>
+  <a href="{{ url_for('auth.register') }}">Sign up</a>
+  {% endif %}
+  <a href="{{ url_for('main.leaderboard') }}">Leaderboard</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-stack" id="flashStack">
+    {% for category, message in messages %}
+    <div class="flash flash-{{ category }}">
+      <span>{{ message }}</span>
+      <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main class="page">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <span>CMD Master &mdash; train the command line like you train speed typing.</span>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

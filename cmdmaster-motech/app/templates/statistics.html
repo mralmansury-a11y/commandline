@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Statistics — CMD Master{% endblock %}
+
+{% block content %}
+<h1 class="section-title">📈 Statistics</h1>
+
+{% if sessions %}
+{% set total = sessions | length %}
+{% set avg_wpm = (sessions | sum(attribute='wpm')) / total %}
+{% set avg_acc = (sessions | sum(attribute='accuracy')) / total %}
+{% set total_xp = sessions | sum(attribute='xp_earned') %}
+
+<div class="card-grid">
+  <div class="card glass"><div class="value">{{ total }}</div><div class="label">Sessions completed</div></div>
+  <div class="card glass"><div class="value">{{ avg_wpm | round(1) }}</div><div class="label">Average WPM</div></div>
+  <div class="card glass"><div class="value">{{ avg_acc | round(1) }}%</div><div class="label">Average accuracy</div></div>
+  <div class="card glass"><div class="value">{{ total_xp }}</div><div class="label">Total XP earned</div></div>
+</div>
+
+<div class="glass table-wrap">
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Mode</th><th>Duration</th><th>WPM</th><th>CPM</th><th>Accuracy</th><th>Correct</th><th>Wrong</th><th>Score</th><th>XP</th></tr>
+    </thead>
+    <tbody>
+      {% for s in sessions | reverse %}
+      <tr>
+        <td>{{ s.date.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td><span class="badge">{{ s.mode.replace('_', ' ') }}</span></td>
+        <td>{{ s.duration | round(1) }}s</td>
+        <td>{{ s.wpm | round(1) }}</td>
+        <td>{{ s.cpm | round(1) }}</td>
+        <td>{{ s.accuracy | round(1) }}%</td>
+        <td>{{ s.correct_commands }}</td>
+        <td>{{ s.wrong_commands }}</td>
+        <td>{{ s.score }}</td>
+        <td>+{{ s.xp_earned }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state glass" style="border-radius: var(--radius-lg);">No sessions yet — <a href="{{ url_for('main.index') }}">start training</a> to build your stats.</div>
+{% endif %}
+{% endblock %}

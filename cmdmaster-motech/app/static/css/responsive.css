@@ -1,0 +1,32 @@
+/* =========================================================
+   CMD Master — responsive breakpoints
+   ========================================================= */
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .topbar-inner { gap: 12px; }
+  .nav-actions .btn-sm span.long { display: none; }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 24px 16px 60px; }
+  .hero-title { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+  .config-bar { gap: 8px; }
+  .config-group { flex-wrap: wrap; justify-content: center; }
+  .command-stage { padding: 30px 18px; min-height: 180px; }
+  .arena-stats { gap: 18px; }
+  .stat-value { font-size: 1.35rem; }
+  .keyboard { display: none; }
+  .results-grid { grid-template-columns: repeat(2, 1fr); }
+  .auth-card { padding: 26px 20px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .lb-tabs { flex-wrap: wrap; }
+  table { font-size: 0.8rem; }
+  th, td { padding: 9px 10px; }
+}
+
+@media (max-width: 420px) {
+  .brand-name { display: none; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — CMD Master{% endblock %}
+
+{% block content %}
+<h1 class="section-title">🏁 Leaderboard</h1>
+
+<div class="lb-tabs">
+  <a class="lb-tab {% if order_by == 'xp' %}active{% endif %}" href="{{ url_for('main.leaderboard', by='xp') }}">XP</a>
+  <a class="lb-tab {% if order_by == 'wpm' %}active{% endif %}" href="{{ url_for('main.leaderboard', by='wpm') }}">Best WPM</a>
+  <a class="lb-tab {% if order_by == 'accuracy' %}active{% endif %}" href="{{ url_for('main.leaderboard', by='accuracy') }}">Best accuracy</a>
+</div>
+
+<div class="glass table-wrap">
+  {% if top_users %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>User</th><th>Level</th><th>XP</th><th>Best WPM</th><th>Best accuracy</th></tr>
+    </thead>
+    <tbody>
+      {% for u in top_users %}
+      <tr>
+        <td class="lb-rank {% if loop.index == 1 %}top1{% elif loop.index == 2 %}top2{% elif loop.index == 3 %}top3{% endif %}">{{ loop.index }}</td>
+        <td>{{ u.username }}</td>
+        <td>Lv.{{ u.level }}</td>
+        <td>{{ u.xp }}</td>
+        <td>{{ u.best_wpm | round(1) }}</td>
+        <td>{{ u.best_accuracy | round(1) }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No players yet — be the first to set a record.</div>
+  {% endif %}
+</div>
+{% endblock %}

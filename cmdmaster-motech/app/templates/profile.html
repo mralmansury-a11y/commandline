@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Profile — CMD Master{% endblock %}
+
+{% block content %}
+<h1 class="section-title">⚙️ Profile</h1>
+
+<div class="card-grid" style="margin-bottom:28px;">
+  <div class="card glass">
+    <div class="value">Lv.{{ current_user.level }}</div>
+    <div class="label">Level</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.xp }}</div>
+    <div class="label">Total XP</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.best_wpm | round(1) }}</div>
+    <div class="label">Best WPM</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.best_accuracy | round(1) }}%</div>
+    <div class="label">Best accuracy</div>
+  </div>
+</div>
+
+<div class="auth-wrap" style="padding-top:0;">
+  <div class="auth-card glass" style="max-width: 480px;">
+    <div class="auth-title" style="font-size:1.1rem;">Bio</div>
+    <form method="POST" action="{{ url_for('auth.profile') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="update_profile">
+      <div class="form-group">
+        <textarea name="bio" rows="3" maxlength="280" placeholder="Say something about yourself...">{{ current_user.bio }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Save bio</button>
+    </form>
+  </div>
+</div>
+
+<div class="auth-wrap" style="padding-top:20px;">
+  <div class="auth-card glass" style="max-width: 480px;">
+    <div class="auth-title" style="font-size:1.1rem;">Change password</div>
+    <form method="POST" action="{{ url_for('auth.profile') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="change_password">
+      <div class="form-group">
+        <label for="current_password">Current password</label>
+        <input type="password" id="current_password" name="current_password" required>
+      </div>
+      <div class="form-group">
+        <label for="new_password">New password</label>
+        <input type="password" id="new_password" name="new_password" required>
+      </div>
+      <div class="form-group">
+        <label for="confirm_new_password">Confirm new password</label>
+        <input type="password" id="confirm_new_password" name="confirm_new_password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Change password</button>
+    </form>
+  </div>
+</div>
+
+<div class="auth-wrap" style="padding-top:20px;">
+  <div class="auth-card glass" style="max-width: 480px; text-align:left;">
+    <div class="auth-title" style="font-size:1.1rem; text-align:left;">Preferences</div>
+    <form method="POST" action="{{ url_for('auth.profile') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="toggle_sound">
+      <div class="form-check" style="justify-content:space-between; margin-bottom:16px;">
+        <span>Sound effects</span>
+        <button type="submit" class="btn btn-ghost btn-sm">{{ 'On' if current_user.sound_enabled else 'Off' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

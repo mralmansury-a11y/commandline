@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}500 — Server error{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="error-code">500</div>
+  <div class="error-msg">C:\&gt; something went wrong on our end. Please try again.</div>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Back to training</a>
+</div>
+{% endblock %}

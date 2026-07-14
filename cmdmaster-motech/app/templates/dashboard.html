@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CMD Master{% endblock %}
+
+{% block content %}
+<h1 class="section-title">📊 Dashboard</h1>
+
+<div class="card-grid">
+  <div class="card glass">
+    <div class="value">Lv.{{ current_user.level }}</div>
+    <div class="label">Level &middot; {{ current_user.xp }} / {{ next_level_xp }} XP</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.total_points }}</div>
+    <div class="label">Total score</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.best_wpm | round(1) }}</div>
+    <div class="label">Best WPM</div>
+  </div>
+  <div class="card glass">
+    <div class="value">{{ current_user.best_accuracy | round(1) }}%</div>
+    <div class="label">Best accuracy</div>
+  </div>
+</div>
+
+<h2 class="section-title">🕘 Recent sessions</h2>
+<div class="glass table-wrap" style="margin-bottom:34px;">
+  {% if recent_sessions %}
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th><th>Mode</th><th>WPM</th><th>Accuracy</th><th>Score</th><th>XP</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in recent_sessions %}
+      <tr>
+        <td>{{ s.date.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td><span class="badge">{{ s.mode.replace('_', ' ') }}</span></td>
+        <td>{{ s.wpm | round(1) }}</td>
+        <td>{{ s.accuracy | round(1) }}%</td>
+        <td>{{ s.score }}</td>
+        <td>+{{ s.xp_earned }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No sessions yet — <a href="{{ url_for('main.index') }}">start a round</a> to see your history here.</div>
+  {% endif %}
+</div>
+
+<h2 class="section-title">🏆 Achievements</h2>
+<div class="achv-grid">
+  {% for ua in earned_achievements %}
+  <div class="achv-card glass earned">
+    <div class="achv-icon">{{ ua.achievement.icon }}</div>
+    <div>
+      <div class="achv-title">{{ ua.achievement.title }}</div>
+      <div class="achv-desc">{{ ua.achievement.description }}</div>
+      <div class="achv-xp">+{{ ua.achievement.xp_reward }} XP</div>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state">No achievements unlocked yet. Keep training!</div>
+  {% endfor %}
+</div>
+{% endblock %}

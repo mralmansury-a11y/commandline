@@ -1,0 +1,33 @@
+/* =========================================================
+   CMD Master — dark theme refinements
+   Scrollbars, selection color, form autofill overrides
+   ========================================================= */
+
+::selection {
+  background: rgba(77, 217, 201, 0.28);
+  color: var(--text);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0px 1000px var(--surface-solid) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+::placeholder { color: var(--text-dim); opacity: 1; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------------- Utilities ---------------- */
+.hidden { display: none !important; }
+.text-muted { color: var(--text-muted); }
+.mt-16 { margin-top: 16px; }

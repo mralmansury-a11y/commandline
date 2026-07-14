@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}CMD Master — Train the Command Line{% endblock %}
+
+{% block content %}
+<section class="hero fade-up">
+  <div class="hero-eyebrow">{{ total_commands }}+ real commands</div>
+  <h1 class="hero-title">Type the <span class="accent">command line</span> like it's a race.</h1>
+  <p class="hero-sub">Drill real Windows CMD, PowerShell, networking and Active Directory commands. Build speed, accuracy, and muscle memory.</p>
+</section>
+
+<div class="config-bar">
+  <div class="config-group" id="modeChips">
+    {% for m in modes %}
+    <button type="button" class="config-chip {% if m == 'mixed' %}active{% endif %}" data-mode="{{ m }}">{{ m.replace('_', ' ') }}</button>
+    {% endfor %}
+  </div>
+  <div class="config-group" id="timeChips">
+    {% for t in times %}
+    <button type="button" class="config-chip {% if t == 60 %}active{% endif %}" data-time="{{ t }}">{{ 'No limit' if t == 0 else (t ~ 's') }}</button>
+    {% endfor %}
+  </div>
+</div>
+
+<div style="text-align:center; margin-bottom: 8px;">
+  <button id="startBtn" class="btn btn-primary">Start typing ▸</button>
+</div>
+
+<section class="arena glass hidden" id="arena">
+  <div class="arena-stats">
+    <div class="stat-pill"><div class="stat-value" id="statTime">60</div><div class="stat-label">Time</div></div>
+    <div class="stat-pill"><div class="stat-value" id="statWpm">0</div><div class="stat-label">WPM</div></div>
+    <div class="stat-pill"><div class="stat-value" id="statAccuracy">100</div><div class="stat-label">Accuracy</div></div>
+    <div class="stat-pill"><div class="stat-value combo" id="statCombo">0</div><div class="stat-label">Combo</div></div>
+    <div class="stat-pill"><div class="stat-value mistakes" id="statMistakes">0</div><div class="stat-label">Mistakes</div></div>
+  </div>
+
+  <div class="command-stage">
+    <div class="command-progress" id="commandProgress"></div>
+    <div class="command-line" id="commandLine"></div>
+    <div class="command-desc" id="commandDesc"></div>
+    <div class="command-hint">Type the command exactly as shown, then press <b>Enter</b> or <b>Space</b></div>
+    <input type="text" class="hidden-input" id="hiddenInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  </div>
+
+  <div class="arena-actions">
+    <button class="btn btn-ghost" id="quitBtn">Quit</button>
+    <button class="btn btn-ghost" id="restartBtn">Restart</button>
+  </div>
+
+  <div class="keyboard" id="keyboard"></div>
+</section>
+
+<section class="results-panel glass hidden pop-in" id="resultsPanel">
+  <div class="results-title">Session complete</div>
+  <div id="achievementBanners"></div>
+  <div class="results-grid">
+    <div class="results-cell"><div class="value" id="resWpm">0</div><div class="label">WPM</div></div>
+    <div class="results-cell"><div class="value" id="resAccuracy">0%</div><div class="label">Accuracy</div></div>
+    <div class="results-cell"><div class="value" id="resScore">0</div><div class="label">Score</div></div>
+    <div class="results-cell"><div class="value" id="resCorrect">0</div><div class="label">Correct</div></div>
+    <div class="results-cell"><div class="value" id="resMistakes">0</div><div class="label">Mistakes</div></div>
+    <div class="results-cell"><div class="value" id="resXp">0</div><div class="label">XP earned</div></div>
+  </div>
+  <div class="arena-actions">
+    <button class="btn btn-primary" id="tryAgainBtn">Try again</button>
+    {% if not current_user.is_authenticated %}
+    <a class="btn btn-ghost" href="{{ url_for('auth.register') }}">Sign up to save progress</a>
+    {% else %}
+    <a class="btn btn-ghost" href="{{ url_for('main.dashboard') }}">View dashboard</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  window.CMD_MASTER = {
+    isAuthenticated: {{ 'true' if current_user.is_authenticated else 'false' }},
+    submitUrl: "{{ url_for('main.api_submit_session') }}",
+    commandsUrl: "{{ url_for('main.api_commands') }}"
+  };
+</script>
+<script src="{{ url_for('static', filename='js/typing.js') }}"></script>
+{% endblock %}

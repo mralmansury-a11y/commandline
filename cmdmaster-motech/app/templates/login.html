@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Log in — CMD Master{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card glass fade-up">
+    <div class="auth-title">Welcome back</div>
+    <div class="auth-sub">Log in to keep your streak and XP going.</div>
+
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      {{ '' if not csrf_token else '' }}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="identifier">Username or email</label>
+        <input type="text" id="identifier" name="identifier" value="{{ identifier or '' }}" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Remember me</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <div class="auth-footer">Don't have an account? <a href="{{ url_for('auth.register') }}">Sign up</a></div>
+  </div>
+</div>
+{% endblock %}
